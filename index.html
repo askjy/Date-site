@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Night ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ffb6c1,#ffd6e7);
+    text-align:center;
+}
+
+/* SCREEN LAYOUT */
+.screen{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* BUTTONS */
+button{
+    border:none;
+    border-radius:12px;
+    padding:15px 25px;
+    font-size:20px;
+    cursor:pointer;
+    margin:10px;
+}
+
+/* LANDING */
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#noBtn{
+    background:#ff4d4d;
+    color:white;
+}
+
+/* FOOD GRID */
+.foodGrid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:15px;
+    width:90%;
+    max-width:420px;
+    margin-top:20px;
+}
+
+.foodBtn{
+    background:white;
+    position:relative;
+    padding:15px;
+    font-size:18px;
+    transition: transform 0.15s ease;
+}
+
+/* FINAL BUTTON */
+#surpriseBtn{
+    background:#ff69b4;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING SCREEN -->
+<div id="mainScreen" class="screen">
+    <h1>❤️ Will you go on a date with me on 8 June 2026? ❤️</h1>
+
+    <div>
+        <button id="yesBtn">YES ❤️</button>
+        <button id="noBtn">YES ❤️</button>
+    </div>
+</div>
+
+<!-- FOOD SCREEN -->
+<div id="foodScreen" class="screen" style="display:none;">
+    <h1>🍽️ Choose what you want to eat 🍽️</h1>
+
+    <div class="foodGrid">
+        <button class="foodBtn">Sushi 🍣</button>
+        <button class="foodBtn">Haidilao 🍲</button>
+        <button class="foodBtn">Tajimaya 🥩</button>
+        <button class="foodBtn">iSteak 🍖</button>
+        <button class="foodBtn">KBBQ 🔥</button>
+        <button class="foodBtn">Jjampong 🍜</button>
+        <button id="surpriseBtn" class="foodBtn">My DICK 🍆</button>
+    </div>
+</div>
+
+<script>
+
+// =====================
+// LANDING LOGIC
+// =====================
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const mainScreen = document.getElementById("mainScreen");
+const foodScreen = document.getElementById("foodScreen");
+
+function goNext(){
+    mainScreen.style.display = "none";
+    foodScreen.style.display = "flex";
+}
+
+yesBtn.addEventListener("click", goNext);
+noBtn.addEventListener("click", goNext);
+
+// =====================
+// FOOD REPEL EFFECT
+// =====================
+const foodBtns = document.querySelectorAll(".foodBtn");
+
+foodBtns.forEach(btn => {
+
+    if(btn.id !== "surpriseBtn"){
+
+        btn.addEventListener("mouseover", () => {
+            repel(btn);
+        });
+
+        btn.addEventListener("touchstart", () => {
+            repel(btn);
+        });
+    }
+});
+
+function repel(btn){
+    const x = (Math.random() * 40) - 20;
+    const y = (Math.random() * 40) - 20;
+
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+// =====================
+// FINAL SCREEN
+// =====================
+document.getElementById("surpriseBtn")
+.addEventListener("click", () => {
+
+    document.body.innerHTML = `
+        <div class="screen">
+            <h1 style="font-size:50px;">🎉 IT'S A DATE! 🎉</h1>
+            <h2>❤️ 8 June 2026 ❤️</h2>
+            <p>Can’t wait to spend time with you 🥰</p>
+        </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
